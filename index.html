@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Educa Dashboard</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial;
+}
+
+body {
+  display: flex;
+  background: #f5f5f5;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #fff;
+  padding: 20px;
+  height: 100vh;
+  border-right: 1px solid #ddd;
+}
+
+.profile {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile img {
+  width: 80px;
+  border-radius: 50%;
+}
+
+.profile h3 {
+  margin: 10px 0 5px;
+}
+
+.profile button {
+  background: purple;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.menu a {
+  display: block;
+  padding: 10px;
+  margin: 5px 0;
+  text-decoration: none;
+  color: #555;
+}
+
+.menu a:hover {
+  color: purple;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.search {
+  width: 60%;
+  padding: 10px;
+}
+
+.cards {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  width: 250px;
+}
+
+.card button {
+  margin-top: 10px;
+  background: purple;
+  color: #fff;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 5px;
+  width: 100%;
+}
+
+/* Courses */
+.courses {
+  margin-top: 30px;
+}
+
+.course {
+  background: #fff;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: purple;
+  color: #fff;
+  padding: 15px;
+  border-radius: 5px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+  <div class="profile">
+    <img src="IMG.jpg" alt="img">
+    <h3>shaikh anas</h3>
+    <p>student</p>
+    <button onclick="showMsg('Profile opened')">View Profile</button>
+  </div>
+
+  <div class="menu">
+    <a href="#">🏠 Home</a>
+    <a href="#">❓ About</a>
+    <a href="#">🎓 Courses</a>
+    <a href="#">👨‍🏫 Teachers</a>
+    <a href="#">📞 Contact</a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="header">
+    <h2>Educa.</h2>
+    <input class="search" type="text" placeholder="search courses..." onkeyup="searchCourses(this.value)">
+  </div>
+
+  <h3>Quick Options</h3>
+  <div class="cards">
+    <div class="card">
+      <h4>Likes And Comments</h4>
+      <p>total likes: 25</p>
+      <button onclick="showMsg('Viewing Likes')">View Likes</button>
+      <p>total comments: 12</p>
+      <button onclick="showMsg('Viewing Comments')">View Comments</button>
+    </div>
+
+    <div class="card">
+      <h4>Top Categories</h4>
+      <p>Development, Design, Marketing</p>
+    </div>
+
+    <div class="card">
+      <h4>Popular Topics</h4>
+      <p>HTML, CSS, JS, React</p>
+    </div>
+
+    <div class="card">
+      <h4>Become A Tutor</h4>
+      <button onclick="showMsg('Tutor Registration')">Get Started</button>
+    </div>
+  </div>
+
+  <div class="courses">
+    <h3>Our Courses</h3>
+    <div class="course">HTML Course - John</div>
+    <div class="course">CSS Course - John</div>
+    <div class="course">JavaScript Course - John</div>
+  </div>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+function showMsg(msg) {
+  let popup = document.getElementById("popup");
+  popup.innerText = msg;
+  popup.style.display = "block";
+
+  setTimeout(() => {
+    popup.style.display = "none";
+  }, 2000);
+}
+
+// Search function
+function searchCourses(value) {
+  let courses = document.querySelectorAll(".course");
+
+  courses.forEach(course => {
+    if (course.innerText.toLowerCase().includes(value.toLowerCase())) {
+      course.style.display = "block";
+    } else {
+      course.style.display = "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
